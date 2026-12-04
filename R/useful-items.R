@@ -1218,7 +1218,7 @@ productListItem <- function(
   cl <- "label pull-right"
   if (!is.null(color)) {
     validateColor(color)
-    cl <- paste0(cl, " label-", color)
+    cl <- paste0(cl, " bg-", color)
   }
 
   shiny::tags$li(
