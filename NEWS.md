@@ -1,3 +1,7 @@
+# shinydashboardPlus (development version)
+
+- Only bind boxes with a matching JSON configuration so plain elements styled with the `box` class can display without interrupting Shiny initialization (#141).
+
 # shinydashboardPlus 2.0.6
 
 - Fix NOTES in CRAN checks.

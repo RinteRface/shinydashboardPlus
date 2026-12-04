@@ -109,16 +109,25 @@ const color_2_status = color => {
 // boxBinding
 // ------------------------------------------------------------------
 // This code creates an input binding for the boxPlus component
+function boxConfigScript(el) {
+  return $(el)
+    .parent()
+    .find("script[type='application/json'][data-for]")
+    .filter(function() {
+      return this.getAttribute("data-for") === el.id;
+    })
+    .first();
+}
+
 var boxBinding = new Shiny.InputBinding();
 $.extend(boxBinding, {
   find: function(scope) {
-    return $(scope).find(".box");
+    return $(scope).find(".box[id]").filter(function() {
+      return this.id && boxConfigScript(this).length > 0;
+    });
   },
   getValue: function(el) {
-    var config = $(el)
-      .parent()
-      .find("script[data-for='" + el.id + "']");
-    config = JSON.parse(config.html());
+    var config = JSON.parse(boxConfigScript(el).text());
 
     var isCollapsed = $(el).hasClass("collapsed-box");
     var display = $(el).css("display");
@@ -152,10 +161,8 @@ $.extend(boxBinding, {
     $(el).trigger("resize");
   },
   setValue: function(el, value) {
-    var config = $(el)
-      .parent()
-      .find("script[data-for='" + el.id + "']");
-    config = JSON.parse(config.html());
+    var script = boxConfigScript(el);
+    var config = JSON.parse(script.text());
 
     if (value.action === "update") {
       var isUserCard = $(el).hasClass("user-card");
@@ -487,17 +494,8 @@ $.extend(boxBinding, {
         }
       }
 
-      // replace the old JSON config by the new one to update the input value
-      $(el)
-        .parent()
-        .find("script[data-for='" + el.id + "']")
-        .replaceWith(
-          '<script type="application/json" data-for="' +
-            el.id +
-            '">' +
-            JSON.stringify(config) +
-            "</script>"
-        );
+      // Update the JSON config used by the input binding.
+      script.text(JSON.stringify(config));
     } else {
       if (value === "restore") {
         // only restore if not visible
