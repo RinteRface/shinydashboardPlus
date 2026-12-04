@@ -1,6 +1,7 @@
 # shinydashboardPlus 2.0.6
 
 - Fix NOTES in CRAN checks.
+- Fix the subtitle background color in `productListItem()` (#187).
 
 # shinydashboardPlus 2.0.5
 
