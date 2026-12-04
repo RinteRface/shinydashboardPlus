@@ -1268,6 +1268,10 @@ productListItem <- function(
 #' @param size Progress bar size. NULL by default: "sm", "xs" or "xxs" also available.
 #' @param label Progress label. NULL by default.
 #'
+#' @details The filled width or height represents the position of \code{value}
+#' within the range from \code{min} to \code{max}. When both bounds are equal, the bar
+#' displays as complete.
+#'
 #' @author David Granjon, \email{dgranjon@@ymail.com}
 #'
 #' @examples
@@ -1345,6 +1349,12 @@ progressBar <- function(
   stopifnot(value >= min)
   stopifnot(value <= max)
 
+  percent <- if (min == max) {
+    100
+  } else {
+    100 * ((as.double(value) - min) / (as.double(max) - min))
+  }
+
   progressCl <- if (isTRUE(vertical)) "progress vertical" else "progress mb-3"
   if (animated) {
     progressCl <- paste0(progressCl, " active")
@@ -1369,9 +1379,9 @@ progressBar <- function(
       `aria-valuenow` = value,
       class = barCl,
       style = if (vertical) {
-        paste0("height: ", paste0(value, "%"))
+        paste0("height: ", percent, "%")
       } else {
-        paste0("width: ", paste0(value, "%"))
+        paste0("width: ", percent, "%")
       },
       if (!is.null(label)) label
     )

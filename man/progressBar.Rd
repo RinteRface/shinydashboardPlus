@@ -48,6 +48,11 @@ Valid statuses are defined as follows:
 \description{
 This creates a vertical progress bar.
 }
+\details{
+The filled width or height represents the position of \code{value}
+within the range from \code{min} to \code{max}. When both bounds are equal, the bar
+displays as complete.
+}
 \examples{
 if (interactive()) {
   library(shiny)
