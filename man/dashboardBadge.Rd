@@ -31,8 +31,9 @@ See below:
 }}
 }
 \description{
-Create a badge. It may be inserted in any element like inside
-a \link[shiny]{actionButton} or a \link{dashboardSidebar}.
+Create a badge. To place it inside an \link[shiny]{actionButton},
+combine the button text and badge in the \code{label} argument with
+\code{shiny::tagList()}. You can also use a badge in a \link{dashboardSidebar}.
 }
 \examples{
 if (interactive()) {
@@ -48,10 +49,7 @@ if (interactive()) {
         dashboardBadge("Badge 1", color = "blue"),
         actionButton(
           inputId = "badge",
-          label = "Hello",
-          icon = NULL,
-          width = NULL,
-          dashboardBadge(1, color = "orange")
+          label = tagList("Hello", dashboardBadge(1, color = "orange"))
         )
       )
     ),
