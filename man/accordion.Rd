@@ -8,14 +8,23 @@
 \usage{
 accordion(..., id = NULL, width = 12)
 
-accordionItem(..., title, status = NULL, collapsed = TRUE, solidHeader = TRUE)
+accordionItem(
+  ...,
+  title,
+  status = NULL,
+  collapsed = TRUE,
+  solidHeader = TRUE,
+  id = NULL
+)
 
 updateAccordion(id, selected, session = shiny::getDefaultReactiveDomain())
 }
 \arguments{
 \item{...}{slot for \link{accordionItem}.}
 
-\item{id}{Accordion to target.}
+\item{id}{Unique HTML ID for the accordion or an individual item.
+An item ID targets the entire panel, including its heading.
+For \code{updateAccordion()}, use the accordion container ID.}
 
 \item{width}{The width of the accordion.}
 
