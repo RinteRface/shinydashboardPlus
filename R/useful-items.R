@@ -1466,7 +1466,10 @@ starBlock <- function(value, max = 5, color = "yellow") {
 #' \link{timelineBlock} creates a timeline block that may be inserted in a \link{box} or outside.
 #'
 #' @param ... slot for timelineLabel or timelineItem.
-#' @param reversed Whether the timeline is reversed or not.
+#' @param reversed Whether to apply AdminLTE's inverse timeline style.
+#'
+#' @details Timeline entries appear in the order they are supplied. Pass
+#' \code{rev(items)} to \code{timelineBlock()} to reverse a list of entries.
 #' @param width Timeline width. Between 1 and 12.
 #'
 #' @author David Granjon, \email{dgranjon@@ymail.com}
@@ -1474,6 +1477,14 @@ starBlock <- function(value, max = 5, color = "yellow") {
 #' @rdname timeline
 #'
 #' @examples
+#' items <- list(
+#'   timelineItem(title = "First event"),
+#'   timelineItem(title = "Second event")
+#' )
+#' timelineBlock(items, reversed = FALSE)
+#' timelineBlock(items, reversed = TRUE)
+#' timelineBlock(rev(items), reversed = TRUE)
+#'
 #' if (interactive()) {
 #'   library(shiny)
 #'   library(shinydashboard)
@@ -1484,7 +1495,7 @@ starBlock <- function(value, max = 5, color = "yellow") {
 #'       dashboardHeader(),
 #'       dashboardSidebar(),
 #'       dashboardBody(
-#'         h3("When Reversed = TRUE, can be displayed inside a box"),
+#'         h3("Timeline with inverse styling"),
 #'         box(
 #'           title = "Timeline",
 #'           status = "info",
@@ -1515,7 +1526,7 @@ starBlock <- function(value, max = 5, color = "yellow") {
 #'             timelineStart(color = "purple")
 #'           )
 #'         ),
-#'         h3("When Reversed = FALSE, can be displayed out of a box"),
+#'         h3("Timeline with default styling"),
 #'         timelineBlock(
 #'           reversed = FALSE,
 #'           timelineEnd(color = "red"),

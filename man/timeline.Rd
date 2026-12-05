@@ -32,7 +32,7 @@ timelineEnd(icon = shiny::icon("hourglass-end"), color = NULL)
 \arguments{
 \item{...}{any element.}
 
-\item{reversed}{Whether the timeline is reversed or not.}
+\item{reversed}{Whether to apply AdminLTE's inverse timeline style.}
 
 \item{width}{media width in pixels.}
 
@@ -85,7 +85,19 @@ given event like the title, description, date, ...
 
 \link{timelineEnd} indicates an end point.
 }
+\details{
+Timeline entries appear in the order they are supplied. Pass
+\code{rev(items)} to \code{timelineBlock()} to reverse a list of entries.
+}
 \examples{
+items <- list(
+  timelineItem(title = "First event"),
+  timelineItem(title = "Second event")
+)
+timelineBlock(items, reversed = FALSE)
+timelineBlock(items, reversed = TRUE)
+timelineBlock(rev(items), reversed = TRUE)
+
 if (interactive()) {
   library(shiny)
   library(shinydashboard)
@@ -96,7 +108,7 @@ if (interactive()) {
       dashboardHeader(),
       dashboardSidebar(),
       dashboardBody(
-        h3("When Reversed = TRUE, can be displayed inside a box"),
+        h3("Timeline with inverse styling"),
         box(
           title = "Timeline",
           status = "info",
@@ -127,7 +139,7 @@ if (interactive()) {
             timelineStart(color = "purple")
           )
         ),
-        h3("When Reversed = FALSE, can be displayed out of a box"),
+        h3("Timeline with default styling"),
         timelineBlock(
           reversed = FALSE,
           timelineEnd(color = "red"),
