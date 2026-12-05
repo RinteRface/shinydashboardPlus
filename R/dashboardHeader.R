@@ -216,8 +216,9 @@ dashboardHeader <- function(..., title = NULL, titleWidth = NULL,
 #' @param ... Body content. Slot for \link{dashboardUserItem}.
 #' @param name User name.
 #' @param image User profile picture.
-#' @param title A title.
-#' @param subtitle A subtitle.
+#' @param title Title displayed next to the user name when both are supplied.
+#' @param subtitle Subtitle displayed on a separate line. Use this instead of
+#'   \code{title} to keep the user name and title on separate lines.
 #' @param footer Footer is any.
 #'
 #' @seealso \code{\link{userOutput}} and \code{\link{renderUser}} for
@@ -271,10 +272,12 @@ dashboardHeader <- function(..., title = NULL, titleWidth = NULL,
 dashboardUser <- function(..., name = NULL, image = NULL, title = NULL,
                           subtitle = NULL, footer = NULL) {
   # Create line 1 for menu
-  if (!is.null(title)) {
-    line_1 <- paste0(name, " - ", title)
-  } else {
+  if (!length(name) || identical(name, "")) {
+    line_1 <- title
+  } else if (!length(title) || identical(title, "")) {
     line_1 <- name
+  } else {
+    line_1 <- paste0(name, " - ", title)
   }
 
   # Create user_text based on if subtitle exists

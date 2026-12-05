@@ -20,9 +20,10 @@ dashboardUser(
 
 \item{image}{User profile picture.}
 
-\item{title}{A title.}
+\item{title}{Title displayed next to the user name when both are supplied.}
 
-\item{subtitle}{A subtitle.}
+\item{subtitle}{Subtitle displayed on a separate line. Use this instead of
+\code{title} to keep the user name and title on separate lines.}
 
 \item{footer}{Footer is any.}
 }
