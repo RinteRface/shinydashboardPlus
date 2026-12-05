@@ -305,12 +305,17 @@ $.extend(boxBinding, {
         }
       }
 
+      var userHeader = $(el).children(".widget-user-header");
+
       // To remove status explicitly set status = NULL in updateBox. Don't apply
       // to socialBox in AdminLTE2!!!
       if (value.options.hasOwnProperty("status")) {
         if (!isSocialCard) {
           if (value.options.status !== config.status) {
             var oldClass, newClass;
+            var buttons = $(el).find(".btn-box-tool").filter(function() {
+              return $(this).closest(".box")[0] === el;
+            });
             // If there was a status and the user decide to remove any status
             if (value.options.status === null && config.status !== null) {
               if (!isUserCard) $(el).removeClass("box-" + config.status);
@@ -324,13 +329,9 @@ $.extend(boxBinding, {
               if (value.options.background) {
                 var background = color_2_status(value.options.background);
                 if (validStatusesPlus.indexOf(background) > -1) {
-                  $(el)
-                    .find(".btn-box-tool")
-                    .addClass("bg-" + background);
+                  buttons.addClass("bg-" + background);
                 } else if (validStatuses.indexOf(background) > -1) {
-                  $(el)
-                    .find(".btn-box-tool")
-                    .addClass("btn-" + background);
+                  buttons.addClass("btn-" + background);
                 }
               }
 
@@ -342,9 +343,7 @@ $.extend(boxBinding, {
                 if (value.options.gradient) {
                   newClass = newClass + "-gradient";
                 }
-                $(el)
-                  .find(".widget-user-header")
-                  .addClass(newClass);
+                userHeader.addClass(newClass);
               } else {
                 newClass = "box-" + value.options.status;
                 $(el).addClass(newClass);
@@ -357,9 +356,7 @@ $.extend(boxBinding, {
                   if (config.gradient) {
                     oldClass = oldClass + "-gradient";
                   }
-                  $(el)
-                    .find(".widget-user-header")
-                    .removeClass(oldClass);
+                  userHeader.removeClass(oldClass);
                 } else {
                   oldClass = "box-" + config.status;
                   $(el).removeClass(oldClass);
@@ -370,18 +367,12 @@ $.extend(boxBinding, {
               // the button class changes. Only if solidHeader
               if ($(el).hasClass("box-solid") || isUserCard) {
                 if (isUserCard) {
-                  $(el)
-                    .find(".btn-box-tool")
-                    .addClass("bg-" + status_2_color(value.options.status));
+                  buttons.addClass("bg-" + status_2_color(value.options.status));
                 } else {
                   if (validStatusesPlus.indexOf(value.options.status) > -1) {
-                    $(el)
-                      .find(".btn-box-tool")
-                      .addClass("bg-" + value.options.status);
+                    buttons.addClass("bg-" + value.options.status);
                   } else if (validStatuses.indexOf(value.options.status) > -1) {
-                    $(el)
-                      .find(".btn-box-tool")
-                      .addClass("btn-" + value.options.status);
+                    buttons.addClass("btn-" + value.options.status);
                   }
                 }
                 
@@ -401,18 +392,12 @@ $.extend(boxBinding, {
               }
 
               if (isUserCard) {
-                $(el)
-                    .find(".btn-box-tool")
-                    .removeClass("bg-" + status_2_color(status));
+                buttons.removeClass("bg-" + status_2_color(status));
               } else {
                 if (validStatusesPlus.indexOf(status) > -1) {
-                  $(el)
-                    .find(".btn-box-tool")
-                    .removeClass("bg-" + status);
+                  buttons.removeClass("bg-" + status);
                 } else if (validStatuses.indexOf(status) > -1) {
-                  $(el)
-                    .find(".btn-box-tool")
-                    .removeClass("btn-" + status);
+                  buttons.removeClass("btn-" + status);
                 }
               }
             }
@@ -437,8 +422,7 @@ $.extend(boxBinding, {
             // for which we also have to toggle the header bg color
             // and the box tools buttons color
             if (isUserCard && !(config.status || value.options.status)) {
-              var header = $(el).find(".widget-user-header");
-              $(header).removeClass(oldBgClass);
+              userHeader.removeClass(oldBgClass);
             }
 
             $(el).removeClass(oldBgClass);
@@ -449,8 +433,7 @@ $.extend(boxBinding, {
               newBgClass = newBgClass + "-gradient";
             }
             if (isUserCard && !(config.status || value.options.status)) {
-              var header = $(el).find(".widget-user-header");
-              $(header).addClass(newBgClass);
+              userHeader.addClass(newBgClass);
             }
             $(el).addClass(newBgClass);
           }

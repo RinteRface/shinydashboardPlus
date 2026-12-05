@@ -1,5 +1,7 @@
 # shinydashboardPlus 2.0.6
 
+- `updateBox()` now preserves the status and styling of nested boxes when updating their parent ([#175](https://github.com/RinteRface/shinydashboardPlus/issues/175)).
+
 - Fix NOTES in CRAN checks.
 
 # shinydashboardPlus 2.0.5
