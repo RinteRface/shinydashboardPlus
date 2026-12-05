@@ -3,7 +3,9 @@
 #' Create an accordion container. Accordions are part of collapsible elements.
 #'
 #' @param ... slot for \link{accordionItem}.
-#' @param id Unique accordion id.
+#' @param id Unique HTML ID for the accordion or an individual item.
+#'   An item ID targets the entire panel, including its heading.
+#'   For \code{updateAccordion()}, use the accordion container ID.
 #' @param width The width of the accordion.
 #'
 #' @author David Granjon, \email{dgranjon@@ymail.com}
@@ -100,7 +102,8 @@ accordionItem <- function(
   title,
   status = NULL,
   collapsed = TRUE,
-  solidHeader = TRUE
+  solidHeader = TRUE,
+  id = NULL
 ) {
   cl <- "panel box"
   if (!is.null(status)) {
@@ -113,6 +116,7 @@ accordionItem <- function(
   }
 
   shiny::tags$div(
+    id = id,
     class = cl,
 
     # box header
@@ -149,7 +153,6 @@ accordionItem <- function(
 #'
 #' \link{updateAccordion} toggles an \link{accordion} on the client.
 #'
-#' @param id Accordion to target.
 #' @param selected Index of the newly selected \link{accordionItem}.
 #' @param session Shiny session object.
 #'
