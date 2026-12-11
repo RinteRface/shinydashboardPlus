@@ -2,22 +2,18 @@
 % Please edit documentation in R/skinSelector.R
 \name{skinSelector}
 \alias{skinSelector}
-\alias{skinSelectorItem}
 \title{AdminLTE2 skin selector}
 \usage{
 skinSelector()
-
-skinSelectorItem(color)
 }
-\arguments{
-\item{color}{Skin color: "blue", "black", "purple", "red", "green", "yellow" as well as
-"blue-light", "black-light", "purple-light", "red-light", "green-light" and  "yellow-light".}
+\value{
+A Shiny tag containing the skin swatches.
 }
 \description{
-\link{skinSelector} creates a skin selector element.
-
-\link{skinSelectorItem} creates an item to insert in a skin selector object.
-Used internally by \link{skinSelector}.
+Let users switch the dashboard skin in the browser. The selector has no
+arguments and shows the light and dark variants of all six built-in colors.
+Place it inside a \code{\link{dashboardControlbar}()} to offer the selection
+while the app is running.
 }
 \examples{
 if (interactive()) {
@@ -30,7 +26,7 @@ if (interactive()) {
      header = dashboardHeader(),
      sidebar = dashboardSidebar(),
      body = dashboardBody(),
-     controlbar = dashboardControlbar(skinSelector()),
+     controlbar = dashboardControlbar(collapsed = FALSE, skinSelector()),
      title = "Skin Selector"
    ),
    server = function(input, output) { }
@@ -40,4 +36,3 @@ if (interactive()) {
 \author{
 David Granjon, \email{dgranjon@ymail.com}
 }
-\keyword{internal}
