@@ -1,9 +1,12 @@
 #' AdminLTE2 skin selector
 #'
-#' \link{skinSelector} creates a skin selector element.
-#' 
+#' Let users switch the dashboard skin in the browser. The selector has no
+#' arguments and shows the light and dark variants of all six built-in colors.
+#' Place it inside a \code{\link{dashboardControlbar}()} to offer the selection
+#' while the app is running.
+#'
+#' @return A Shiny tag containing the skin swatches.
 #' @author David Granjon, \email{dgranjon@@ymail.com}
-#' 
 #' @rdname skinSelector
 #'
 #' @examples
@@ -17,7 +20,7 @@
 #'      header = dashboardHeader(),
 #'      sidebar = dashboardSidebar(),
 #'      body = dashboardBody(),
-#'      controlbar = dashboardControlbar(skinSelector()),
+#'      controlbar = dashboardControlbar(collapsed = FALSE, skinSelector()),
 #'      title = "Skin Selector"
 #'    ),
 #'    server = function(input, output) { }
@@ -45,7 +48,6 @@ skinSelector <- function() {
 #' @param color Skin color: "blue", "black", "purple", "red", "green", "yellow" as well as
 #' "blue-light", "black-light", "purple-light", "red-light", "green-light" and  "yellow-light".
 
-#' @rdname skinSelector
 #' @keywords internal
 skinSelectorItem <- function(color) {
   bg_color <- strsplit(x = color, split = "-")[[1]][1]
