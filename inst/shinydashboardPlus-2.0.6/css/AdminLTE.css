@@ -2166,6 +2166,12 @@ a:focus {
   padding: 10px;
 }
 .timeline > li > .fa,
+.timeline > li > .fas,
+.timeline > li > .far,
+.timeline > li > .fab,
+.timeline > li > .fa-solid,
+.timeline > li > .fa-regular,
+.timeline > li > .fa-brands,
 .timeline > li > .glyphicon,
 .timeline > li > .ion {
   width: 30px;
