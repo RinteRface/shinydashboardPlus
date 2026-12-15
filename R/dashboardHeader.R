@@ -11,7 +11,8 @@
 #'   the \code{title} in \code{\link{dashboardPage}}.
 #' @param titleWidth The width of the title area. This must either be a number
 #'   which specifies the width in pixels, or a string that specifies the width
-#'   in CSS units.
+#'   in CSS units. The width is applied by a stylesheet when the dashboard
+#'   renders in the browser on screens at least 768 pixels wide.
 #' @param disable If \code{TRUE}, don't display the header bar.
 #' @param ... Items to put in the header. Should be \code{\link[shinydashboard]{dropdownMenu}}s.
 #' @param .list An optional list containing items to put in the header. Same as
