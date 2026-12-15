@@ -23,7 +23,8 @@ updateSidebar(id, session = shiny::getDefaultReactiveDomain())
 
 \item{width}{The width of the sidebar. This must either be a number which
 specifies the width in pixels, or a string that specifies the width in CSS
-units.}
+units. The width is applied by a stylesheet when the dashboard renders
+in the browser.}
 
 \item{collapsed}{If \code{TRUE}, the sidebar will be collapsed on app startup.}
 

@@ -98,16 +98,15 @@ dashboardPage <- function(header, sidebar, body, controlbar = NULL, footer = NUL
   bodyCl <- paste0("hold-transition skin-", skin)
   
   extractTitle <- function(header) {
-    x <- header$children[[1]]
-    if (x$name == "span" &&
-        !is.null(x$attribs$class) &&
-        x$attribs$class == "logo" &&
-        length(x$children) != 0)
-    {
-      x$children[[1]]
-    } else {
-      ""
+    for (child in header$children) {
+      if (inherits(child, "shiny.tag") &&
+          identical(child$name, "span") &&
+          identical(child$attribs$class, "logo") &&
+          length(child$children) > 0L) {
+        return(child$children[[1L]])
+      }
     }
+    ""
   }
   
   title <- title %OR% extractTitle(header)
