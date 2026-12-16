@@ -1,4 +1,4 @@
-user_post <- 'box(
+user_post <- 'shinydashboardPlus::box(
   title = "Box with user comment",
   status = "primary",
   width = 12,

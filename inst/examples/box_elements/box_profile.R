@@ -1,4 +1,4 @@
-box_profile <- 'box(
+box_profile <- 'shinydashboardPlus::box(
   title = "Box with profile",
   width = 12,
   status = "primary",

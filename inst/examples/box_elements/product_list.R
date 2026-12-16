@@ -1,4 +1,4 @@
-product_list <- 'box(
+product_list <- 'shinydashboardPlus::box(
   title = "Product List",
   status = "primary",
   width = 12,

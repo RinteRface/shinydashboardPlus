@@ -1,4 +1,4 @@
-user_messages <- 'box(
+user_messages <- 'shinydashboardPlus::box(
   width = 12,
   title = "Box with messages",
   solidheader = TRUE,

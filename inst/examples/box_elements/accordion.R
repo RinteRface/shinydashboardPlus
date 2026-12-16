@@ -1,4 +1,4 @@
-accordion <- 'box(
+accordion <- 'shinydashboardPlus::box(
   title = "Accordion Demo",
   width = 12,
   accordion(
