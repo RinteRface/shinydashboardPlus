@@ -1,4 +1,4 @@
-user_list <- 'box(
+user_list <- 'shinydashboardPlus::box(
   title = "User List example",
   status = "success",
   width = 12,

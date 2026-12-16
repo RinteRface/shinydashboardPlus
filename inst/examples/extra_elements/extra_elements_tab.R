@@ -18,7 +18,7 @@ extra_elements_tab <- tabItem(
     # demo loading spinner
     column(
       width = 6,
-      box(
+      shinydashboardPlus::box(
         title = "loading spinner",
         width = NULL,
         loadingState()
@@ -57,11 +57,11 @@ extra_elements_tab <- tabItem(
   
   fluidRow(
     # demo  blockQuote
-    box(
+    shinydashboardPlus::box(
       title = "BlockQuote example",
       blockQuote("I quote some text here!")
     ),
-    box(
+    shinydashboardPlus::box(
       title = "BlockQuote example",
       blockQuote("I quote some text here!", side = "right")
     ),
@@ -161,7 +161,7 @@ extra_elements_tab <- tabItem(
     # demo starBlock
     column(
       width = 6,
-      box(
+      shinydashboardPlus::box(
         title = "Star example",
         width = NULL,
         starBlock(5),
@@ -181,7 +181,7 @@ extra_elements_tab <- tabItem(
         readOnly = TRUE,
         value = paste(
           style_text(
-            'box(
+            'shinydashboardPlus::box(
             title = "Star example",
             starBlock(5),
             starBlock(5, color = "olive"),
@@ -212,7 +212,7 @@ extra_elements_tab <- tabItem(
     # demo attachment block
     column(
       width = 6,
-      box(
+      shinydashboardPlus::box(
         title = "Attachment example",
         width = NULL,
         attachmentBlock(

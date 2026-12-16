@@ -16,7 +16,7 @@ box_elements_tab <- tabItem(
     # element
     column(
       width = 6,
-      box(
+      shinydashboardPlus::box(
         id = "mybox",
         width = 12,
         title = "boxPlus with sidebar",

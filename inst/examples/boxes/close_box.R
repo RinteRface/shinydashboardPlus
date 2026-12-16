@@ -1,4 +1,4 @@
-close_box <- 'box(
+close_box <- 'shinydashboardPlus::box(
   title = "Closable Box with dropdown", 
   closable = TRUE,
   width = 12,

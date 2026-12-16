@@ -1,4 +1,4 @@
-box_sidebar <- 'box(
+box_sidebar <- 'shinydashboardPlus::box(
   id = "mybox",
   width = 12,
   title = "boxPlus with sidebar",

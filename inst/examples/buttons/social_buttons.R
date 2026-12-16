@@ -1,4 +1,4 @@
-social_buttons <- 'box(
+social_buttons <- 'shinydashboardPlus::box(
   title = "Social Buttons",
   width = 12,
   socialButton(

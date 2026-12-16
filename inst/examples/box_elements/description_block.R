@@ -1,4 +1,4 @@
-description_block <- 'box(
+description_block <- 'shinydashboardPlus::box(
   solidHeader = FALSE,
   title = "Status summary",
   background = NULL,

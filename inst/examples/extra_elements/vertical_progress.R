@@ -1,4 +1,4 @@
-vertical_progress <- 'box(
+vertical_progress <- 'shinydashboardPlus::box(
   title = "progress",
   width = 12,
   shinydashboardPlus::progressBar(

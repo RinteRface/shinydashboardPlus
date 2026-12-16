@@ -1,4 +1,4 @@
-timeline1 <- 'box(
+timeline1 <- 'shinydashboardPlus::box(
   title = "Reversed Timeline: ideal to include in a box",
   status = "info",
   width = 12,

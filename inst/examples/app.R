@@ -1,8 +1,8 @@
 source("global.R")
 
 shinyApp(
-  ui = dashboardPage(
-    dashboardHeader(
+  ui = shinydashboardPlus::dashboardPage(
+    shinydashboardPlus::dashboardHeader(
       title = tagList(
         span(class = "logo-lg", "shinydashboardPlus"),
         img(src = "https://camo.githubusercontent.com/25bb653d828cc411aa1eabc6e4a097977fc6cae173c89c9056d77937f0588790/68747470733a2f2f72696e746572666163652e636f6d2f696e73742f696d616765732f7368696e7964617368626f617264506c75732e737667")
@@ -50,15 +50,15 @@ shinyApp(
       dropdownMenu(
         type = "tasks",
         badgeStatus = "danger",
-        taskItem(value = 20, color = "aqua", "Refactor code"),
-        taskItem(value = 40, color = "green", "Design new layout"),
-        taskItem(value = 60, color = "yellow", "Another task"),
-        taskItem(value = 80, color = "red", "Write documentation")
+        shinydashboardPlus::taskItem(value = 20, color = "aqua", "Refactor code"),
+        shinydashboardPlus::taskItem(value = 40, color = "green", "Design new layout"),
+        shinydashboardPlus::taskItem(value = 60, color = "yellow", "Another task"),
+        shinydashboardPlus::taskItem(value = 80, color = "red", "Write documentation")
       ),
       userOutput("user"),
       fixed = TRUE
     ),
-    dashboardSidebar(
+    shinydashboardPlus::dashboardSidebar(
       id = "mysidebar",
       sidebarMenu(
         menuItem(

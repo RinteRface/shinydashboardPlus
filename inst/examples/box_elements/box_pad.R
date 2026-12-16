@@ -1,4 +1,4 @@
-box_pad1 <- 'box(
+box_pad1 <- 'shinydashboardPlus::box(
   title = "Box with a green boxPad",
   status = "warning",
   width = 12,
@@ -31,7 +31,7 @@ box_pad1 <- 'box(
   )
 )'
 
-box_pad2 <- 'box(
+box_pad2 <- 'shinydashboardPlus::box(
   title = "Box with boxPad containing inputs",
   status = "warning",
   width = 12,

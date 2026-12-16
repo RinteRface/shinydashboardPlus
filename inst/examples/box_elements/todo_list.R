@@ -1,4 +1,4 @@
-todo_list1 <- 'box(
+todo_list1 <- 'shinydashboardPlus::box(
   "Sortable todo list demo",
   status = "warning",
   width = 12,
@@ -19,7 +19,7 @@ todo_list1 <- 'box(
 )'
 
 
-todo_list2 <- 'box(
+todo_list2 <- 'shinydashboardPlus::box(
   "Simple todo list demo",
   status = "warning",
   width = NULL,

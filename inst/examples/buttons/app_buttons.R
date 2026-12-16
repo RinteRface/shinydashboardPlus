@@ -1,4 +1,4 @@
-app_buttons <- 'box(
+app_buttons <- 'shinydashboardPlus::box(
   title = "App Buttons",
   width = 12,
   appButton(

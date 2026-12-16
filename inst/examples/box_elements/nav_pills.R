@@ -1,4 +1,4 @@
-nav_pills <- 'box(
+nav_pills <- 'shinydashboardPlus::box(
   title = "Nav Pills",
   status = "info",
   width = 12,
