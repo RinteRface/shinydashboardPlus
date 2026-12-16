@@ -18,6 +18,12 @@
 }
 
 
+/* An open sidebar submenu marks its parent treeview as active. */
+.sidebar-menu .treeview.active > a > .fa-angle-left,
+.sidebar-menu .treeview.active > a > .pull-right-container > .fa-angle-left {
+  transform: rotate(-90deg);
+}
+
 /* More colors for card headers */
 /*"navy",    
   "teal",    
