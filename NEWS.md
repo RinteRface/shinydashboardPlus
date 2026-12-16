@@ -1,6 +1,7 @@
 # shinydashboardPlus 2.0.6
 
 - Fix NOTES in CRAN checks.
+- Allow nested pickers to open inside `dropdownBlock()` (#120).
 
 # shinydashboardPlus 2.0.5
 

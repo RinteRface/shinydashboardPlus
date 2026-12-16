@@ -427,14 +427,26 @@ dropdownBlock <- function(..., id, icon = NULL, title = NULL,
   shiny::tags$li(
     shiny::singleton(
       shiny::tags$head(
-        # custom javascript so that the dropdown
-        # is not hidden when the user click on it
+        # Keep clicks inside the menu from closing the block while allowing
+        # nested controls to receive their delegated Bootstrap events.
         shiny::tags$script(
           shiny::HTML(
             paste0(
               "$(document).ready(function(){
-                $('#", id, "').find('ul').click(function(e){
-                  e.stopPropagation();
+                var block = $('#", id, "');
+                var menu = block.children('ul.dropdown-menu')[0];
+                var clickedInside = false;
+                if (!menu) return;
+
+                menu.addEventListener('click', function() {
+                  clickedInside = true;
+                  setTimeout(function() { clickedInside = false; }, 0);
+                }, true);
+
+                block.on('hide.bs.dropdown', function(e) {
+                  if (e.target === this && clickedInside) {
+                    e.preventDefault();
+                  }
                 });
               });
               "
