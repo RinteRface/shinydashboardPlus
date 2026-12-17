@@ -318,12 +318,13 @@ validateBoxProps <- function(
 setBoxStyle <- function(height, sidebar) {
   style <- NULL
   if (!is.null(height)) {
-    style <- paste0("height: ", shiny::validateCssUnit(height))
+    style <- paste0("height: ", shiny::validateCssUnit(height), ";")
   }
   # add padding if box sidebar
   if (!is.null(sidebar)) {
-    style <- paste(style, "padding: 10px;")
+    style <- paste(c(style, "padding: 10px;"), collapse = " ")
   }
+  style
 }
 
 
