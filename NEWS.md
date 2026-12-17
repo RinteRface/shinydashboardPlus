@@ -1,6 +1,7 @@
 # shinydashboardPlus 2.0.6
 
 - Fix NOTES in CRAN checks.
+- Apply the requested `box()` height with or without a sidebar (#117).
 
 # shinydashboardPlus 2.0.5
 
